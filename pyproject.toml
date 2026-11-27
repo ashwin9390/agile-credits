@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agile-credits"
+version = "0.1.0"
+description = "Credit-based capacity planning for AI-assisted engineering teams (pre-alpha, design in public)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+agile-credits = "agile_credits.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agile_credits*"]
