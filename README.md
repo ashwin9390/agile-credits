@@ -42,6 +42,8 @@ Run it in **shadow mode** next to your current estimates for 2-3 sprints before 
 
 Every significant decision is an ADR in `docs/design/`. Open an RFC issue before changing the spec. Disagreement and negative results are welcome and will be published.
 
-## License
+## Maintainers
 
-Apache-2.0. Maintainer: Ashwin H ([@ashwin9390](https://github.com/ashwin9390)).
+- **Author:** Ashwin H — [@ashwin9390](https://github.com/ashwin9390)
+- **License:** [Apache License 2.0](LICENSE)
+- **GitHub:** [agile-credits](https://github.com/ashwin9390/agile-credits)
