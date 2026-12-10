@@ -54,3 +54,37 @@ def test_tail_buffer_leaves_pool():
     assert plan.assigned["e"] == ["0", "1"]  # 800 <= 1000*0.8
     assert plan.unassigned == ["2"]
     assert plan.pool == 200
+
+
+def test_value_per_credit_counts_waste():
+    hist = [
+        Ticket("a", "bug", 10, 1, True, value=5),
+        Ticket("b", "bug", 10, 1, False, value=5),  # rejected: spend counts, value does not
+    ]
+    assert cost_profiles(hist)["bug"].value_per_credit == 5 / 20
+
+
+def test_strict_priority_stops_cheap_tickets_displacing_expensive_ones():
+    prof = cost_profiles([Ticket("a", "big", 700, 1, value=9), Ticket("b", "small", 100, 1, value=1)])
+    team = [Engineer("e", 1000, 60)]
+    backlog = [
+        BacklogItem("1", "big", value=9),
+        BacklogItem("2", "big", value=9),   # does not fit
+        BacklogItem("3", "small", value=1),  # would fit, but must not jump the queue
+    ]
+    strict = plan_sprint(backlog, team, prof)
+    assert strict.assigned["e"] == ["1"]
+    assert strict.unassigned == ["2"] and strict.deferred == ["3"]
+    assert strict.skipped_value == 10
+    loose = plan_sprint(backlog, team, prof, strict_priority=False)
+    assert loose.assigned["e"] == ["1", "3"]
+
+
+def test_mix_report_shares():
+    prof = cost_profiles([Ticket("a", "t", 100, 1), Ticket("b", "u", 300, 1)])
+    plan = plan_sprint(
+        [BacklogItem("1", "t", value=2), BacklogItem("2", "u", value=7)],
+        [Engineer("e", 2000, 60)],
+        prof,
+    )
+    assert plan.mix["t"].credits == 100 and plan.mix["u"].value == 7
