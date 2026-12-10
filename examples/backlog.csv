@@ -1,7 +1,7 @@
-id,type,skill
-B-1,feature,backend
-B-2,bugfix,
-B-3,refactor,backend
-B-4,feature,frontend
-B-5,bugfix,
-B-6,migration,backend
+id,type,skill,value
+B-6,migration,backend,30
+B-1,feature,backend,20
+B-4,feature,frontend,18
+B-3,refactor,backend,8
+B-2,bugfix,,3
+B-5,bugfix,,3
