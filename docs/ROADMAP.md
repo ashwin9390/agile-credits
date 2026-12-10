@@ -16,6 +16,7 @@ Run next to the current process. Do not change how the team plans yet.
 
 **Week 1: Instrument**
 - Pick 3-5 ticket types and write the "accepted" definition.
+- Product owner scores the business value of each ticket and fixes backlog order before planning.
 - Tag AI spend per ticket (API keys, project tags, or agent logs).
 - Backfill 1-3 months of history if available.
 
@@ -38,6 +39,7 @@ Run next to the current process. Do not change how the team plans yet.
 
 - Credit forecast error is no worse than story points, and better for at least some ticket types.
 - Credits per outcome is stable within a type (agree a threshold up front).
+- The ticket mix does not drift toward cheap work: high-value, high-cost types keep their share of committed credits.
 - The team does not report gaming or surveillance concerns.
 
 ## Kill criteria
