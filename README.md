@@ -16,7 +16,9 @@ One dollar-denominated **credit** ledger with three linked readings:
 2. **Plan (forecast):** each ticket type has an expected cost (p50 / p85) learned from history. Fill the sprint up to the budget, minus a tail buffer.
 3. **Outcome (result):** credit only counts as delivered when a ticket is accepted (merged, tests pass, acceptance criteria met). Rejected work and rework count as waste.
 
-Core metric: **credits per accepted outcome, by ticket type.**
+Core metrics: **credits per accepted outcome** and **value per credit**, by ticket type.
+
+**Cost never ranks work.** Product sets priority by business value before any credit is allocated. The planner holds priority order (strict by default) so cheap tickets cannot displace expensive, higher-value ones, and every plan reports the ticket mix and the value it skipped. See [ADR 0004](docs/design/0004-value-and-priority.md).
 
 Unspent credit goes into a team pool and is never penalized. Leave reduces hours and credit together; credit is not transferable capacity.
 
@@ -33,7 +35,7 @@ Run it in **shadow mode** next to your current estimates for 2-3 sprints before 
 
 ## Docs
 
-- [SPEC.md](docs/SPEC.md): ledger fields, formulas, definitions
+- [SPEC.md](docs/SPEC.md): ledger fields, formulas, definitions, priority rules
 - [ROADMAP.md](docs/ROADMAP.md): priorities and the 4-week pilot
 - [THREAT_MODEL.md](docs/THREAT_MODEL.md): gaming, surveillance, and misuse risks
 - [docs/design/](docs/design/): numbered decision records (ADRs)
@@ -42,8 +44,6 @@ Run it in **shadow mode** next to your current estimates for 2-3 sprints before 
 
 Every significant decision is an ADR in `docs/design/`. Open an RFC issue before changing the spec. Disagreement and negative results are welcome and will be published.
 
-## Maintainers
+## License
 
-- **Author:** Ashwin H — [@ashwin9390](https://github.com/ashwin9390)
-- **License:** [Apache License 2.0](LICENSE)
-- **GitHub:** [agile-credits](https://github.com/ashwin9390/agile-credits)
+Apache-2.0. Maintainer: Ashwin H ([@ashwin9390](https://github.com/ashwin9390)).
