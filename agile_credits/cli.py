@@ -23,6 +23,7 @@ def load_history(path: str) -> list[Ticket]:
                 human_hours=float(r.get("human_hours") or 0),
                 accepted=_bool(r.get("accepted", "true")),
                 rework_credits=float(r.get("rework_credits") or 0),
+                value=float(r.get("value") or 0),
             )
             for r in csv.DictReader(f)
         ]
@@ -31,7 +32,12 @@ def load_history(path: str) -> list[Ticket]:
 def load_backlog(path: str) -> list[BacklogItem]:
     with open(path, newline="") as f:
         return [
-            BacklogItem(id=r["id"], type=r["type"], skill=(r.get("skill") or None))
+            BacklogItem(
+                id=r["id"],
+                type=r["type"],
+                skill=(r.get("skill") or None),
+                value=float(r.get("value") or 0),
+            )
             for r in csv.DictReader(f)
         ]
 
@@ -67,11 +73,12 @@ def main(argv: list[str] | None = None) -> int:
     profiles = cost_profiles(load_history(args.history))
 
     if args.cmd == "profile":
-        print(f"{'type':<12}{'n_ok':>5}{'n_rej':>6}{'p50':>9}{'p85':>9}{'$/outcome':>11}")
+        print(f"{'type':<12}{'n_ok':>5}{'n_rej':>6}{'p50':>9}{'p85':>9}{'$/outcome':>11}{'value/$':>9}")
         for pr in sorted(profiles.values(), key=lambda x: x.ticket_type):
             print(
                 f"{pr.ticket_type:<12}{pr.n_accepted:>5}{pr.n_rejected:>6}"
                 f"{pr.p50:>9.2f}{pr.p85:>9.2f}{pr.credits_per_outcome:>11.2f}"
+                f"{pr.value_per_credit:>9.3f}"
             )
         return 0
 
@@ -80,8 +87,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     for name, ids in plan.assigned.items():
         print(f"{name}: {', '.join(ids) or '-'}  (${plan.committed_credits[name]:.2f})")
-    print(f"unassigned: {', '.join(plan.unassigned) or '-'}")
+    print(f"unassigned (did not fit): {', '.join(plan.unassigned) or '-'}")
+    print(f"deferred (priority order held): {', '.join(plan.deferred) or '-'}")
     print(f"needs estimate: {', '.join(plan.needs_estimate) or '-'}")
+    print(f"value skipped: {plan.skipped_value:.1f}")
+    total = sum(r.credits for r in plan.mix.values()) or 1.0
+    print("mix (committed work):")
+    for t, r in sorted(plan.mix.items()):
+        print(f"  {t:<10} n={r.n} credits=${r.credits:.2f} ({r.credits / total:.0%}) value={r.value:.1f}")
     print(f"pool (unspent, not penalized): ${plan.pool:.2f}")
     return 0
 

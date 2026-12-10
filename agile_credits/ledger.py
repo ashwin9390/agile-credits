@@ -29,6 +29,7 @@ class CostProfile:
     p85: float
     hours_p50: float
     credits_per_outcome: float  # all spend (incl. rejected + rework) / accepted outcomes
+    value_per_credit: float  # value of accepted tickets / all spend (waste included)
 
 
 def cost_profiles(history: Iterable[Ticket]) -> dict[str, CostProfile]:
@@ -52,5 +53,6 @@ def cost_profiles(history: Iterable[Ticket]) -> dict[str, CostProfile]:
             p85=percentile(costs, 85),
             hours_p50=percentile(hours, 50),
             credits_per_outcome=all_spend / len(accepted),
+            value_per_credit=(sum(t.value for t in accepted) / all_spend) if all_spend > 0 else 0.0,
         )
     return profiles

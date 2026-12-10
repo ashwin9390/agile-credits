@@ -13,6 +13,7 @@ class Ticket:
     human_hours: float = 0.0
     accepted: bool = True  # merged + tests pass + acceptance criteria met
     rework_credits: float = 0.0  # extra spend if reopened within the rework window
+    value: float = 0.0  # business value score set by the product owner (unitless)
 
     @property
     def total_cost(self) -> float:
@@ -24,6 +25,7 @@ class BacklogItem:
     id: str
     type: str
     skill: str | None = None
+    value: float = 0.0  # product owner's value score; list order is priority
 
 
 @dataclass
